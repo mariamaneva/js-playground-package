@@ -53,6 +53,11 @@ npm start
 
 5.  Open **`<your_page_name>.js`** file from the **`sections`** folder and add your code where the `// code` comment is. As you keep updating and saving you can monitor your output in the respective page within the browser.
 
+TypeScript files are transpiled without type-checking, so type errors do not
+block the playground build. Syntax errors can still block the build, and type
+errors can still lead to runtime errors. Use a separate TypeScript type-check
+if you want to check your code.
+
 <br/>
 <br/>
 

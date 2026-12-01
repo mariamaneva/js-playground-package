@@ -8,7 +8,10 @@ module.exports = {
     rules: [
       {
         test: /\.(js|ts)$/,
-        use: "ts-loader",
+        use: {
+          loader: "ts-loader",
+          options: { transpileOnly: true },
+        },
         include: [
           __dirname,
           path.join(__dirname, "../../../"),

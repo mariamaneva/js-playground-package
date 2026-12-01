@@ -29,7 +29,7 @@ export const handleLocationChange = (routes: NavConfigItem[]) => {
     document.getElementById("content").innerHTML = "";
     const navLinks = document.getElementsByClassName("nav-link");
 
-    for (const navLink of navLinks) {
+    for (const navLink of Array.from(navLinks)) {
       if (navLink.id === matchedSection.id) {
         navLink.classList.add("active");
       } else {
