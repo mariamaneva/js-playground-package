@@ -1,6 +1,10 @@
 const HTMLWebpackPlugin = require("html-webpack-plugin");
 const path = require("path");
 
+const packageDependencies = path.join(__dirname, "node_modules") + path.sep;
+const consumerDependencies = path.join(__dirname, "../../../node_modules") + path.sep;
+const packagePath = __dirname + path.sep;
+
 module.exports = {
   mode: 'development',
   entry: "./index.ts",
@@ -16,7 +20,11 @@ module.exports = {
           __dirname,
           path.join(__dirname, "../../../"),
         ],
-        exclude: [path.join(__dirname, "node_modules")],
+        exclude: (filePath) =>
+          filePath.startsWith(packageDependencies) ||
+          (filePath.startsWith(consumerDependencies) &&
+            !filePath.startsWith(packagePath) &&
+            filePath.endsWith(".js")),
       },
       {
         test: /\.html$/,

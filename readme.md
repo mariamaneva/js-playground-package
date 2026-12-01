@@ -58,6 +58,9 @@ block the playground build. Syntax errors can still block the build, and type
 errors can still lead to runtime errors. Use a separate TypeScript type-check
 if you want to check your code.
 
+Webpack bundles dependencies imported by your playground sections, but skips
+transpiling their JavaScript files with `ts-loader`.
+
 <br/>
 <br/>
 
