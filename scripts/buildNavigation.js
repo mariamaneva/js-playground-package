@@ -74,23 +74,11 @@ module.exports = () => {
   );
 
   makeIdsUnique(navTree.children);
-  const imports = [];
-  const addImports = (entries) => {
-    entries.forEach((entry) => {
-      if (entry.load) {
-        entry.code = `section${imports.length}`;
-        imports.push(`import ${entry.code} from ${JSON.stringify(entry.load)};`);
-        delete entry.load;
-      }
-      if (entry.children) addImports(entry.children);
-    });
-  };
-  addImports(navTree.children);
   const navString = JSON.stringify(navTree.children, null, 2).replace(
-    /"code": "(section\d+)"/g,
-    '"code": $1'
+    /"load": ("(?:\\.|[^"\\])*")/g,
+    '"load": () => import($1)'
   );
-  const navContent = `${imports.join("\n")}\n\nexport default ${navString};\n`;
+  const navContent = `export default ${navString};\n`;
 
   fs.writeFile(navFilePath, navContent, "utf8", (err) => {
     if (err) throw ("Error crating nav file", err);

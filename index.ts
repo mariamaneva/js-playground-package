@@ -20,7 +20,10 @@ const sectionCleanup = (unmount?: () => void) => {
   console.clear();
 };
 
+let locationChangeVersion = 0;
+
 export const handleLocationChange = (routes: NavConfigItem[]) => {
+  const version = ++locationChangeVersion;
   const currentId = `${window.location.pathname}`.split("/").reverse()[0];
   const matchedSection = findSectionById(routes, currentId);
   if (matchedSection) {
@@ -36,7 +39,33 @@ export const handleLocationChange = (routes: NavConfigItem[]) => {
         navLink.classList.remove("active");
       }
     }
-    matchedSection.code();
+    if (matchedSection.load) {
+      matchedSection.load().then((page) => {
+        if (version === locationChangeVersion) {
+          const section = page.default;
+          if (typeof section === "function") {
+            return section();
+          }
+          if (
+            section &&
+            typeof section === "object" &&
+            "default" in section &&
+            typeof section.default === "function"
+          ) {
+            return section.default();
+          }
+          throw new TypeError(`Section "${matchedSection.name}" has no default function`);
+        }
+      }).catch((error) => {
+        console.error(`Failed to load or run section "${matchedSection.name}"`, error);
+        if (version === locationChangeVersion) {
+          document.getElementById("content").textContent =
+            `Failed to load or run section "${matchedSection.name}". See the console for details.`;
+        }
+      });
+    } else if (matchedSection.code) {
+      matchedSection.code();
+    }
   }
 };
 

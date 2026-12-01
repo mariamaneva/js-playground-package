@@ -61,9 +61,11 @@ if you want to check your code.
 Webpack bundles dependencies imported by your playground sections, but skips
 transpiling their JavaScript files with `ts-loader`.
 
+Pages and their dependencies are loaded when selected. Webpack still compiles
+all pages at startup. After upgrading an existing playground, run
+`npm run update-nav` and restart to regenerate the navigation for lazy loading.
 Files with the same name but different extensions have distinct menu entries
-and URLs; a previously duplicated URL opens the first matching entry. Run
-`npm run update-nav` and restart after upgrading to regenerate the navigation.
+and URLs; a previously duplicated URL opens the first matching entry.
 
 <br/>
 <br/>
