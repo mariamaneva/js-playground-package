@@ -61,6 +61,10 @@ if you want to check your code.
 Webpack bundles dependencies imported by your playground sections, but skips
 transpiling their JavaScript files with `ts-loader`.
 
+Files with the same name but different extensions have distinct menu entries
+and URLs; a previously duplicated URL opens the first matching entry. Run
+`npm run update-nav` and restart after upgrading to regenerate the navigation.
+
 <br/>
 <br/>
 
